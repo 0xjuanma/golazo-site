@@ -434,6 +434,77 @@
       color: var(--cyan);
     }
 
+    /* ─── Demo ──────────────────────────────────────────────────────────── */
+    #demo {
+      text-align: center;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .demo-window-wrap {
+      width: 60%;
+      margin: 0 auto;
+    }
+
+    .demo-terminal {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 0 0 1px rgba(255, 34, 68, 0.15),
+        0 0 48px rgba(255, 34, 68, 0.14),
+        0 0 96px rgba(0, 255, 255, 0.06),
+        0 32px 64px rgba(0, 0, 0, 0.5);
+    }
+
+    .demo-titlebar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 16px;
+    }
+
+    .demo-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot-red    { background: #FF5F57; }
+    .dot-yellow { background: #FFBD2E; }
+    .dot-green  { background: #28CA42; }
+
+    .demo-titlebar-label {
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+      margin-left: -48px;
+    }
+
+    .demo-terminal img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--bg);
+    }
+
+    .demo-caption {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .demo-caption a { color: var(--cyan); }
+
+    @media (max-width: 768px) {
+      .demo-window-wrap { width: 100%; }
+    }
+
     /* ─── Install ────────────────────────────────────────────────────── */
     #install {
       text-align: center;
@@ -787,6 +858,30 @@
         </li>
 
       </ul>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="container">
+      <div class="section-label">see it in action</div>
+      <div class="demo-window-wrap fade-in">
+        <div class="demo-terminal">
+          <div class="demo-titlebar">
+            <span class="demo-dot dot-red"></span>
+            <span class="demo-dot dot-yellow"></span>
+            <span class="demo-dot dot-green"></span>
+            <span class="demo-titlebar-label">golazo</span>
+          </div>
+          <img
+            src="https://raw.githubusercontent.com/0xjuanma/golazo/main/assets/golazo-demo-v0.18.0.gif"
+            alt="Golazo CLI demo showing live match tracking"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <p class="demo-caption">
+        Full feature walkthrough on <a href="https://github.com/0xjuanma/golazo" target="_blank" rel="noopener">GitHub →</a>
+      </p>
     </div>
   </section>
 
