@@ -300,6 +300,80 @@
       font-size: 11px;
       letter-spacing: 0.05em;
     }
+
+    /* ─── Demo ───────────────────────────────────────────────────────── */
+    #demo {
+      padding: 0 0 96px;
+    }
+
+    .demo-label {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .terminal-window {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 0 0 1px rgba(255, 34, 68, 0.2),
+        0 0 60px rgba(255, 34, 68, 0.18),
+        0 0 120px rgba(0, 255, 255, 0.08),
+        0 40px 80px rgba(0, 0, 0, 0.6);
+    }
+
+    .terminal-titlebar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .terminal-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .dot-red    { background: #FF5F57; }
+    .dot-yellow { background: #FFBD2E; }
+    .dot-green  { background: #28CA42; }
+
+    .terminal-title {
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+      margin-left: -48px;
+    }
+
+    .terminal-body {
+      background: var(--surface);
+      line-height: 0;
+    }
+
+    .terminal-body img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .demo-repo-link {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .demo-repo-link a {
+      color: var(--cyan);
+    }
   </style>
 </head>
 <body>
@@ -362,7 +436,33 @@
     </div>
   </section>
 
-  <!-- Phase 3: demo -->
+  <section id="demo">
+    <div class="container">
+      <div class="demo-label">
+        <div class="section-label">in action</div>
+      </div>
+      <div class="terminal-window">
+        <div class="terminal-titlebar">
+          <span class="terminal-dot dot-red"></span>
+          <span class="terminal-dot dot-yellow"></span>
+          <span class="terminal-dot dot-green"></span>
+          <span class="terminal-title">golazo</span>
+        </div>
+        <div class="terminal-body">
+          <img
+            src="https://raw.githubusercontent.com/0xjuanma/golazo/main/assets/golazo-image-v0.18.0.png"
+            alt="Golazo CLI screenshot showing live match tracking with scores, timeline and stats"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <p class="demo-repo-link">
+        See the full experience on
+        <a href="https://github.com/0xjuanma/golazo" target="_blank" rel="noopener">GitHub →</a>
+      </p>
+    </div>
+  </section>
+
   <!-- Phase 4: features -->
   <!-- Phase 5: install -->
   <!-- Phase 6: footer -->
