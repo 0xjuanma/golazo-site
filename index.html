@@ -374,6 +374,98 @@
     .demo-repo-link a {
       color: var(--cyan);
     }
+
+    /* ─── Features ────────────────────────────────────────────────────── */
+    #features {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    #features .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    #features h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    #features .section-sub {
+      color: var(--text-dim);
+      font-size: 14px;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 24px;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--red));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(0, 255, 255, 0.5);
+      box-shadow: 0 0 24px rgba(0, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-icon {
+      font-size: 22px;
+      margin-bottom: 14px;
+      display: block;
+      line-height: 1;
+    }
+
+    .feature-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    .feature-card .feature-tag {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--cyan-dim);
+      border: 1px solid rgba(0, 97, 97, 0.5);
+      border-radius: 4px;
+      padding: 2px 8px;
+      letter-spacing: 0.05em;
+    }
   </style>
 </head>
 <body>
@@ -464,6 +556,60 @@
   </section>
 
   <!-- Phase 4: features -->
+  <section id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">what you get</div>
+        <h2>Everything you need.<br /><span class="gradient-text">Nothing you don't.</span></h2>
+        <p class="section-sub">All the match data you care about, live in your terminal. No browser, no noise.</p>
+      </div>
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <span class="feature-icon">&#9654;</span>
+          <h3>Live Match Tracking</h3>
+          <p>Real-time goal, card, and substitution events with automatic polling. Never miss a moment.</p>
+          <span class="feature-tag">real-time</span>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">&#8801;</span>
+          <h3>Stats &amp; Formations</h3>
+          <p>Possession, shots, passes, lineups, player ratings, and live standings — all in one view.</p>
+          <span class="feature-tag">in-depth</span>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">&#9654;&#9654;</span>
+          <h3>Highlights &amp; Replays</h3>
+          <p>Clickable links to official highlights and instant goal replays, surfaced right in the TUI.</p>
+          <span class="feature-tag">video links</span>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">&#9679;</span>
+          <h3>Goal Notifications</h3>
+          <p>Desktop notifications the moment a goal drops — even when the terminal is in the background.</p>
+          <span class="feature-tag">desktop alerts</span>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">&#9679;&#9675;</span>
+          <h3>50+ Leagues</h3>
+          <p>Europe, Americas, and global competitions organized by region. Filter to what you follow.</p>
+          <span class="feature-tag">worldwide</span>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">&#9632;</span>
+          <h3>Finished Matches</h3>
+          <p>Catch up on results from today, last 3 days, or last 5 days. Full timeline included.</p>
+          <span class="feature-tag">history</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
   <!-- Phase 5: install -->
   <!-- Phase 6: footer -->
 </body>
