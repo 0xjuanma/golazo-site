@@ -84,10 +84,284 @@
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--red-dim); border-radius: 3px; }
+
+    /* ─── Nav ────────────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 11, 14, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-brand img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .nav-brand:hover { text-decoration: none; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-dim);
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--cyan); text-decoration: none; }
+
+    .nav-links .btn-github {
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .nav-links .btn-github:hover {
+      border-color: var(--red);
+      color: var(--red);
+      text-decoration: none;
+    }
+
+    /* ─── Hero ───────────────────────────────────────────────────────── */
+    #hero {
+      padding: 120px 0 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(ellipse at center,
+        rgba(0,255,255,0.06) 0%,
+        rgba(255,34,68,0.04) 50%,
+        transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-logo {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      margin: 0 auto 28px;
+      filter: drop-shadow(0 0 18px rgba(0, 255, 255, 0.45));
+    }
+
+    .hero-decoration {
+      font-size: 13px;
+      color: var(--red);
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+      opacity: 0.7;
+    }
+
+    .hero-title {
+      font-size: clamp(52px, 9vw, 96px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(15px, 2vw, 18px);
+      color: var(--text-dim);
+      max-width: 480px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .hero-tagline em {
+      color: var(--cyan);
+      font-style: normal;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 28px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: #ff0033;
+      box-shadow: var(--glow-red);
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .btn-outline {
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      padding: 11px 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-cyan);
+      background: transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      box-shadow: var(--glow-cyan);
+      background: rgba(0, 255, 255, 0.05);
+      text-decoration: none;
+      color: var(--cyan);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 6px 16px;
+      font-size: 12px;
+      color: var(--text-dim);
+      transition: border-color 0.2s;
+      text-decoration: none;
+    }
+
+    .hero-badge:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+      text-decoration: none;
+    }
+
+    .hero-badge .star { color: var(--yellow); }
+
+    .hero-platforms {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .platform-tag {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 10px;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+    }
   </style>
 </head>
 <body>
-  <!-- Phase 2: hero -->
+  <nav>
+    <div class="container">
+      <a class="nav-brand" href="https://github.com/0xjuanma/golazo" target="_blank" rel="noopener">
+        <img src="https://raw.githubusercontent.com/0xjuanma/golazo/main/assets/golazo-logo.png" alt="Golazo logo" />
+        golazo
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#install">Install</a></li>
+        <li>
+          <a class="btn-github" href="https://github.com/0xjuanma/golazo" target="_blank" rel="noopener">
+            ★ GitHub
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="container">
+      <img
+        class="hero-logo"
+        src="https://raw.githubusercontent.com/0xjuanma/golazo/main/assets/golazo-logo.png"
+        alt="Golazo"
+      />
+      <div class="hero-decoration">╱╱╱ terminal football ╱╱╱</div>
+      <h1 class="hero-title">
+        <span class="gradient-text">golazo</span>
+      </h1>
+      <p class="hero-tagline">
+        The beautiful game.<br />
+        <em>In your terminal.</em>
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#install">Install now</a>
+        <a class="btn-outline" href="https://github.com/0xjuanma/golazo" target="_blank" rel="noopener">
+          View on GitHub →
+        </a>
+      </div>
+      <div class="hero-actions" style="margin-bottom: 28px;">
+        <a
+          class="hero-badge"
+          href="https://github.com/0xjuanma/golazo/stargazers"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="star">★</span>
+          <span>500+ stars on GitHub</span>
+        </a>
+      </div>
+      <div class="hero-platforms">
+        <span>Runs on</span>
+        <span class="platform-tag">macOS</span>
+        <span class="platform-tag">Linux</span>
+        <span class="platform-tag">Windows</span>
+      </div>
+    </div>
+  </section>
+
   <!-- Phase 3: demo -->
   <!-- Phase 4: features -->
   <!-- Phase 5: install -->
