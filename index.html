@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golazo — The Beautiful Game in Your Terminal</title>
+  <meta name="description" content="A minimalist TUI for following football matches in real-time. Live scores, stats, highlights, and goal notifications — all from your terminal." />
+  <meta property="og:title" content="Golazo — The Beautiful Game in Your Terminal" />
+  <meta property="og:description" content="A minimalist TUI for following football matches in real-time." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/0xjuanma/golazo/main/assets/social-preview.png" />
+  <meta property="og:url" content="https://github.com/0xjuanma/golazo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/0xjuanma/golazo/main/assets/golazo-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Design Tokens ──────────────────────────────────────────────── */
+    :root {
+      --cyan:        #00FFFF;
+      --cyan-dim:    #006161;
+      --red:         #FF2244;
+      --red-dim:     #8B0000;
+      --yellow:      #FFD700;
+      --bg:          #080b0e;
+      --surface:     #0f1318;
+      --surface-2:   #161b22;
+      --border:      rgba(255, 34, 68, 0.35);
+      --border-cyan: rgba(0, 255, 255, 0.35);
+      --text:        #e8eaed;
+      --text-dim:    #8b949e;
+      --font-mono:   'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+      --radius:      6px;
+      --glow-red:    0 0 20px rgba(255, 34, 68, 0.4);
+      --glow-cyan:   0 0 20px rgba(0, 255, 255, 0.3);
+    }
+
+    /* ─── Reset ──────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    img { max-width: 100%; display: block; }
+
+    /* ─── Utility ────────────────────────────────────────────────────── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--cyan) 0%, var(--red) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+
+    /* ─── Sections (stubbed) ─────────────────────────────────────────── */
+    section { padding: 96px 0; }
+
+    /* ─── Scrollbar ──────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--red-dim); border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <!-- Phase 2: hero -->
+  <!-- Phase 3: demo -->
+  <!-- Phase 4: features -->
+  <!-- Phase 5: install -->
+  <!-- Phase 6: footer -->
+</body>
+</html>
