@@ -466,6 +466,134 @@
       padding: 2px 8px;
       letter-spacing: 0.05em;
     }
+
+    /* ─── Install ────────────────────────────────────────────────────── */
+    #install {
+      text-align: center;
+    }
+
+    #install h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    #install .section-sub {
+      color: var(--text-dim);
+      font-size: 14px;
+      margin-bottom: 48px;
+    }
+
+    .install-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 7px 18px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.05em;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-cyan);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--surface-2);
+      border-color: var(--red);
+      color: var(--text);
+    }
+
+    .install-panels {
+      max-width: 680px;
+      margin: 0 auto 16px;
+    }
+
+    .install-panel {
+      display: none;
+    }
+
+    .install-panel.active {
+      display: block;
+    }
+
+    .code-block {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 56px 20px 20px;
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    .code-block code {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--cyan);
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .code-block code .prompt {
+      color: var(--red);
+      user-select: none;
+      margin-right: 6px;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.04em;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .copy-btn.copied {
+      border-color: #28CA42;
+      color: #28CA42;
+    }
+
+    .install-note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 6px;
+    }
+
+    .install-note a { color: var(--cyan); }
+
+    .install-more {
+      margin-top: 36px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .install-more a { color: var(--cyan); }
   </style>
 </head>
 <body>
@@ -611,6 +739,83 @@
     </div>
   </section>
   <!-- Phase 5: install -->
+  <section id="install">
+    <div class="container">
+      <div class="section-label">get started</div>
+      <h2>Up and running<br /><span class="gradient-text">in seconds.</span></h2>
+      <p class="section-sub">Pick your platform and paste one command.</p>
+
+      <div class="install-tabs">
+        <button class="tab-btn active" onclick="switchTab('brew')">macOS — Homebrew</button>
+        <button class="tab-btn" onclick="switchTab('script')">macOS / Linux</button>
+        <button class="tab-btn" onclick="switchTab('windows')">Windows</button>
+        <button class="tab-btn" onclick="switchTab('source')">Go source</button>
+      </div>
+
+      <div class="install-panels">
+
+        <div class="install-panel active" id="panel-brew">
+          <div class="code-block">
+            <code><span class="prompt">$</span>brew install 0xjuanma/tap/golazo</code>
+            <button class="copy-btn" onclick="copyCode(this, 'brew install 0xjuanma/tap/golazo')">copy</button>
+          </div>
+          <p class="install-note">Requires <a href="https://brew.sh" target="_blank" rel="noopener">Homebrew</a>. Tap is kept up to date with each release.</p>
+        </div>
+
+        <div class="install-panel" id="panel-script">
+          <div class="code-block">
+            <code><span class="prompt">$</span>curl -sfL https://raw.githubusercontent.com/0xjuanma/golazo/main/install.sh | sh</code>
+            <button class="copy-btn" onclick="copyCode(this, 'curl -sfL https://raw.githubusercontent.com/0xjuanma/golazo/main/install.sh | sh')">copy</button>
+          </div>
+          <p class="install-note">Installs the latest release binary to <code style="color:var(--text)">/usr/local/bin</code>.</p>
+        </div>
+
+        <div class="install-panel" id="panel-windows">
+          <div class="code-block">
+            <code><span class="prompt">PS&gt;</span>irm https://raw.githubusercontent.com/0xjuanma/golazo/main/install.ps1 | iex</code>
+            <button class="copy-btn" onclick="copyCode(this, 'irm https://raw.githubusercontent.com/0xjuanma/golazo/main/install.ps1 | iex')">copy</button>
+          </div>
+          <p class="install-note">Run in PowerShell. Installs the latest release for Windows (amd64).</p>
+        </div>
+
+        <div class="install-panel" id="panel-source">
+          <div class="code-block">
+            <code><span class="prompt">$</span>go install github.com/0xjuanma/golazo@latest</code>
+            <button class="copy-btn" onclick="copyCode(this, 'go install github.com/0xjuanma/golazo@latest')">copy</button>
+          </div>
+          <p class="install-note">Requires Go 1.21+. Binary lands in <code style="color:var(--text)">$GOPATH/bin</code>.</p>
+        </div>
+
+      </div>
+
+      <p class="install-more">
+        Full installation docs, changelogs, and release notes on
+        <a href="https://github.com/0xjuanma/golazo" target="_blank" rel="noopener">GitHub →</a>
+      </p>
+    </div>
+  </section>
   <!-- Phase 6: footer -->
+
+  <script>
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase().includes(
+          name === 'brew' ? 'homebrew' :
+          name === 'script' ? 'linux' :
+          name === 'windows' ? 'windows' : 'source'
+        ));
+      });
+      document.querySelectorAll('.install-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + name).classList.add('active');
+    }
+
+    function copyCode(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+  </script>
 </body>
 </html>
