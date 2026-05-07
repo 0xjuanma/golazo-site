@@ -594,6 +594,94 @@
     }
 
     .install-more a { color: var(--cyan); }
+
+    /* ─── Footer ────────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 48px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .footer-brand img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      opacity: 0.85;
+    }
+
+    .footer-brand:hover { text-decoration: none; }
+
+    .footer-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.8;
+    }
+
+    .footer-meta a { color: var(--text-dim); }
+    .footer-meta a:hover { color: var(--cyan); }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--text-dim);
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--cyan); text-decoration: none; }
+
+    /* ─── Fade-in animation ─────────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      section { padding: 64px 0; }
+
+      .nav-links li:not(:last-child) { display: none; }
+
+      .hero-logo { width: 64px; height: 64px; }
+
+      .features-grid { grid-template-columns: 1fr; }
+
+      .install-tabs { flex-wrap: wrap; }
+
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -693,42 +781,42 @@
       </div>
       <div class="features-grid">
 
-        <div class="feature-card">
+        <div class="feature-card fade-in">
           <span class="feature-icon">&#9654;</span>
           <h3>Live Match Tracking</h3>
           <p>Real-time goal, card, and substitution events with automatic polling. Never miss a moment.</p>
           <span class="feature-tag">real-time</span>
         </div>
 
-        <div class="feature-card">
+        <div class="feature-card fade-in">
           <span class="feature-icon">&#8801;</span>
           <h3>Stats &amp; Formations</h3>
           <p>Possession, shots, passes, lineups, player ratings, and live standings — all in one view.</p>
           <span class="feature-tag">in-depth</span>
         </div>
 
-        <div class="feature-card">
+        <div class="feature-card fade-in">
           <span class="feature-icon">&#9654;&#9654;</span>
           <h3>Highlights &amp; Replays</h3>
           <p>Clickable links to official highlights and instant goal replays, surfaced right in the TUI.</p>
           <span class="feature-tag">video links</span>
         </div>
 
-        <div class="feature-card">
+        <div class="feature-card fade-in">
           <span class="feature-icon">&#9679;</span>
           <h3>Goal Notifications</h3>
           <p>Desktop notifications the moment a goal drops — even when the terminal is in the background.</p>
           <span class="feature-tag">desktop alerts</span>
         </div>
 
-        <div class="feature-card">
+        <div class="feature-card fade-in">
           <span class="feature-icon">&#9679;&#9675;</span>
           <h3>50+ Leagues</h3>
           <p>Europe, Americas, and global competitions organized by region. Filter to what you follow.</p>
           <span class="feature-tag">worldwide</span>
         </div>
 
-        <div class="feature-card">
+        <div class="feature-card fade-in">
           <span class="feature-icon">&#9632;</span>
           <h3>Finished Matches</h3>
           <p>Catch up on results from today, last 3 days, or last 5 days. Full timeline included.</p>
@@ -795,6 +883,27 @@
     </div>
   </section>
   <!-- Phase 6: footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <a class="footer-brand" href="https://github.com/0xjuanma/golazo" target="_blank" rel="noopener">
+          <img src="https://raw.githubusercontent.com/0xjuanma/golazo/main/assets/golazo-logo.png" alt="Golazo" />
+          golazo
+        </a>
+        <div class="footer-meta">
+          Built with <a href="https://github.com/charmbracelet/bubbletea" target="_blank" rel="noopener">Bubble Tea</a>
+          &amp; <a href="https://github.com/charmbracelet/lipgloss" target="_blank" rel="noopener">Lip Gloss</a>
+          by <a href="https://github.com/0xjuanma" target="_blank" rel="noopener">@0xjuanma</a><br />
+          Open source &mdash; <a href="https://github.com/0xjuanma/golazo/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        </div>
+        <ul class="footer-links">
+          <li><a href="https://github.com/0xjuanma/golazo" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/0xjuanma/golazo/releases" target="_blank" rel="noopener">Releases</a></li>
+          <li><a href="https://github.com/0xjuanma/golazo/issues" target="_blank" rel="noopener">Issues</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
 
   <script>
     function switchTab(name) {
@@ -816,6 +925,12 @@
         setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 2000);
       });
     }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
